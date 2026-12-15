@@ -1,5 +1,45 @@
 [
   {
+    "slug": "2026-12-14-starforge-fusao-simbolo-modular",
+    "data": "2026-12-14",
+    "titulo": "Starforge monta S e F com as mesmas peças e encontra uma estrela no meio",
+    "linha_fina": "O Studio zur Strassen criou a marca da startup de fusão nuclear antes da primeira rodada de investimento, e a geometria do símbolo virou a grade de tudo.",
+    "texto": [
+      "A Starforge foi fundada em março de 2026 por Ana Koller e Jonathan Janssen com um plano específico: fabricar em série reatores de fusão pequenos e modulares, em vez de construir um gigante de cada vez. Antes de buscar a primeira rodada de investimento, a empresa contratou o Studio zur Strassen, de Munique, para cuidar da narrativa, da identidade e da apresentação para investidores, segundo o The Brand Identity.",
+      "O símbolo parte da mesma ideia do produto. O S e o F são montados com as mesmas peças modulares, e o espaço branco entre eles sugere duas partículas que se encontram e liberam energia. Esse vazio também desenha uma estrela de quatro pontas, que conversa com o nome. A geometria da marca virou a grade do sistema: dela saem os ícones e os números da sinalização, e na animação os módulos deslizam até o lugar, como componentes sendo encaixados.",
+      "Para o diretor criativo Yannick zur Strassen, \"a física está resolvida\" e o desafio agora é de engenharia. Por isso a identidade evita as imagens de plasma brilhante e busca referência na engenharia dos anos 1960, como as missões Apollo e o trem Shinkansen. O amarelo lidera a paleta, ao lado de cinzas tirados do aço, do alumínio e do tungstênio e de um marrom que entra como surpresa. Nos textos, a FK Grotesk, mais acessível, divide espaço com a NB Grotesk, mais funcional. Como o primeiro protótipo ainda está em construção, o estúdio preferiu não mostrar um reator funcionando."
+    ],
+    "por_que_importa": "O símbolo não ilustra a fusão, ele repete o modo como a empresa pretende trabalhar: poucas peças iguais, combinadas com precisão. Quando a construção do logo já contém a regra, ícones, números e movimento saem dela sem precisar de enfeite. O espaço branco também trabalha aqui, porque é nele que está a estrela.",
+    "fonte": "The Brand Identity",
+    "url": "https://the-brandidentity.com/project/how-studio-zur-strassen-built-a-pitch-ready-brand-for-a-fusion-start-up",
+    "imagem": "https://fls-a308a4a0-40a0-4df8-8dbb-117b4b947e86.laravel.cloud/articles/2026/12/how-studio-zur-strassen-built-a-pitch-ready-brand-for-a-fusion-start-up/Starforge-Studio-zur-Strassen-01.jpg",
+    "tags": [
+      "Identidade visual",
+      "Símbolo",
+      "Tecnologia"
+    ]
+  },
+  {
+    "slug": "2026-12-14-graze-studio-nari-embalagem",
+    "data": "2026-12-14",
+    "titulo": "Studio NARI dá aos snacks Graze duas vozes: uma letra que pensa e outra que come",
+    "linha_fina": "Cada embalagem junta um tom escuro e um claro tirados do sabor, e o logotipo cortado transforma a prateleira numa parede de letras.",
+    "texto": [
+      "A marca de snacks Graze ganhou identidade e embalagens novas, criadas pelo Studio NARI em torno da frase \"We think. You eat.\" (\"Nós pensamos. Você come.\"), segundo o Abduzeedo. Em vez de uma grande revelação, a marca foi reconstruída em público, ao longo de 100 dias nas redes sociais. O estúdio afirma que uma semana desse processo alcançou mais gente do que os canais da marca em todo o ano anterior.",
+      "A frase organiza a tipografia. Uma letra monoespaçada, de aparência técnica, cuida da parte que pensa: quantidade de fibras, ausência de ingredientes artificiais e outros dados, em linhas bem ordenadas. Uma letra macia e arredondada faz os títulos, com minúsculas que incham até ocupar o topo do pacote. O nome de cada produto vem em fonte serifada, ao lado de imagens brilhantes da comida.",
+      "A cor segue uma regra simples, com um tom escuro e um claro por sabor: ameixa sobre laranja no de cacau com laranja, ameixa sobre amarelo no de pão de banana, vinho sobre rosa no Veg Crunch. O logotipo é o elemento mais forte da frente e aparece cortado entre caixas vizinhas, de modo que a linha se lê como uma parede contínua de letras. Completam o sistema uma marca em forma de flor, que vai do marcador de texto à lateral de um caminhão, e Sheepy, uma mascote de formas geométricas."
+    ],
+    "por_que_importa": "Dar uma função clara a cada letra resolve um problema comum de embalagem, que é informar sem perder o apetite. A regra de cor também ajuda quem vai continuar o trabalho: um sabor novo pede só um novo par de tons, e a família se mantém reconhecível na prateleira.",
+    "fonte": "Abduzeedo",
+    "url": "https://abduzeedo.com/packaging-graze-brand-identity-studio-nari",
+    "imagem": "https://cms.abduzeedo.com/sites/default/files/originals/graze-hero-1600_0.jpg",
+    "tags": [
+      "Embalagem",
+      "Tipografia",
+      "Alimentos"
+    ]
+  },
+  {
     "slug": "2026-12-14-dentally-form-espelho-dentario",
     "data": "2026-12-14",
     "titulo": "FORM tira do espelho de dentista o novo símbolo do software Dentally",
