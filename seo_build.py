@@ -106,6 +106,7 @@ function pinta(){{var d=escuro();b.classList.toggle('escuro',d);b.setAttribute('
 b.addEventListener('click',function(){{var n=escuro()?'light':'dark';r.setAttribute('data-theme',n);try{{localStorage.setItem('tema',n)}}catch(e){{}}pinta()}});
 m.addEventListener&&m.addEventListener('change',pinta);pinta()}})();</script>
 <script src="/visitas.js" defer></script>
+<script src="/anuncios.js" defer></script>
 </body>
 </html>
 """

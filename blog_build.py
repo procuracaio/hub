@@ -4,12 +4,12 @@ Saídas:
   blog/index.html          lista de posts
   blog/<slug>/index.html   uma página por post
   blog/feed.xml            feed RSS
-  blog/simbolos.svg        símbolos usados nas capas de reserva
   bloco da página inicial   (devolvido para o build.py colocar no lugar de /*BLOG*/)
 
 Cada post em posts.json tem: slug, data (AAAA-MM-DD), titulo, linha_fina, texto (lista de
 parágrafos), por_que_importa, fonte, url, imagem (endereço da imagem de capa da matéria
-original, ou "" quando não houver) e tags.
+original), imagem_fonte (opcional: site de onde a imagem veio, quando não é a fonte da
+matéria) e tags.
 """
 import html, json, shutil
 from datetime import date
@@ -47,11 +47,16 @@ def sprite(syms):
     return '\n'.join(out)
 
 
+def credito(p):
+    """Quem publicou a imagem: imagem_fonte quando ela vem de outro site, senão a fonte da matéria."""
+    return p.get('imagem_fonte') or p['fonte']
+
+
 def capa(p, base, n):
-    k = simbolo_do_post(p['slug'], n) + 1
+    # Sem símbolos do estúdio nas capas: se a imagem da notícia faltar ou não carregar,
+    # fica um bloco neutro com o nome da fonte.
     img = (f'<img src="{e(p["imagem"])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if p.get('imagem') else '')
-    return (f'<div class="rc-img"><svg class="cover" viewBox="0 0 100 100" aria-hidden="true"><use href="{base}simbolos.svg#s{k:02d}" width="100" height="100" fill="currentColor"/></svg>'
-            f'<span class="cover-l">Estúdio Caio Pires</span>{img}</div>')
+    return f'<div class="rc-img"><span class="cover-l">{e(credito(p))}</span>{img}</div>'
 
 
 def cartao(p, base_link, base_sprite, n, tag='h3'):
@@ -96,9 +101,8 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.03em;margin
 .head p{color:var(--mute);font-size:clamp(17px,1.5vw,20px);max-width:34em;margin:22px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px 22px;padding-bottom:80px}
 .rc{text-decoration:none;display:flex;flex-direction:column;gap:14px}
-.rc-img{position:relative;aspect-ratio:1200/630;background:#111111;color:#FAFAF8;overflow:hidden;border:1px solid var(--line)}
-.rc-img .cover{position:absolute;inset:0;width:100%;height:100%}
-.rc-img .cover-l{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.rc-img{position:relative;aspect-ratio:1200/630;background:var(--soft);color:var(--mute);overflow:hidden;border:1px solid var(--line)}
+.rc-img .cover-l{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .rc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--soft)}
 .rc h3,.rc h2{font-size:22px;line-height:1.15;margin-top:8px}
 .rc p{color:var(--mute);font-size:15px;line-height:1.5;margin:8px 0 0}
@@ -167,6 +171,7 @@ function pinta(){{var d=escuro();b.classList.toggle('escuro',d);b.setAttribute('
 b.addEventListener('click',function(){{var n=escuro()?'light':'dark';r.setAttribute('data-theme',n);try{{localStorage.setItem('tema',n)}}catch(e){{}}pinta()}});
 m.addEventListener&&m.addEventListener('change',pinta);pinta()}})();</script>
 <script src="/visitas.js" defer></script>
+<script src="/anuncios.js" defer></script>
 </body>
 </html>
 """
@@ -177,7 +182,9 @@ def gerar(root, syms):
     posts = json.loads((rd / 'posts.json').read_text(encoding='utf-8'))
     posts.sort(key=lambda p: (p['data'], p['slug']), reverse=True)
     n = len(syms)
-    (rd / 'simbolos.svg').write_text(sprite(syms), encoding='utf-8')
+    sprite_velho = rd / 'simbolos.svg'
+    if sprite_velho.exists():
+        sprite_velho.unlink()
     (rd / 'blog.css').write_text(CSS.strip() + '\n', encoding='utf-8')
 
     # páginas de post (apaga as que não existem mais em posts.json)
@@ -188,7 +195,7 @@ def gerar(root, syms):
     for i, p in enumerate(posts):
         outros = [q for q in posts if q['slug'] != p['slug']][:3]
         fig = (f'<figure>{capa(p, "../", n).replace("rc-img", "rc-img big", 1)}'
-               f'<figcaption class="lbl">{"Imagem: " + e(p["fonte"]) if p.get("imagem") else "Capa: grafismo do Estúdio Caio Pires"}</figcaption></figure>')
+               f'<figcaption class="lbl">{"Imagem: " + e(credito(p)) if p.get("imagem") else "Sem imagem"}</figcaption></figure>')
         corpo = f"""<main class="wrap">
 <article class="post">
   <a class="back" href="../">← Blog</a>
@@ -226,9 +233,8 @@ def gerar(root, syms):
 #blog .rgrid{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
 @media (max-width:900px){{#blog .rgrid{{grid-template-columns:1fr}}}}
 #blog .rc{{text-decoration:none;display:flex;flex-direction:column;gap:14px}}
-#blog .rc-img{{position:relative;aspect-ratio:1200/630;background:#111111;color:#FAFAF8;overflow:hidden;border:1px solid var(--line)}}
-#blog .rc-img .cover{{position:absolute;inset:0;width:100%;height:100%}}
-#blog .rc-img .cover-l{{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.6}}
+#blog .rc-img{{position:relative;aspect-ratio:1200/630;background:var(--soft);color:var(--mute);overflow:hidden;border:1px solid var(--line)}}
+#blog .rc-img .cover-l{{position:absolute;left:14px;bottom:12px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}}
 #blog .rc-img img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--soft)}}
 #blog .rc h3{{font-size:21px;line-height:1.15;margin-top:8px}}
 #blog .rc p{{color:var(--mute);font-size:15px;line-height:1.5;margin:8px 0 0}}
