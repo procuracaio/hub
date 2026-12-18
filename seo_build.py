@@ -87,7 +87,7 @@ def cabeca(titulo, desc, url, imagem, ld, tipo='website'):
   <nav class="nav" aria-label="Seções">
     <a class="hide-s" href="/#simbolos">Símbolos</a>
     <a href="/blog/">Blog</a>
-    <a class="btn" href="/comecar/"><span>Começar<span class="lng"> um projeto</span></span></a>
+    <a class="btn" href="/comecar/" data-whats><span>Começar<span class="lng"> um projeto</span></span></a>
     <button class="tema" type="button" id="temaB" aria-label="Mudar para o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor"/></svg></button>
   </nav>
 </div></header>
@@ -97,9 +97,9 @@ def cabeca(titulo, desc, url, imagem, ld, tipo='website'):
 RODAPE = f"""<section class="cta"><div class="wrap">
   <span class="lbl">{NOME}</span>
   <h2>Tem um negócio que precisa de marca?</h2>
-  <a class="btn" href="/comecar/">Começar um projeto <span aria-hidden="true">→</span></a>
+  <a class="btn" href="/comecar/" data-whats>Começar um projeto <span aria-hidden="true">→</span></a>
 </div></section>
-<footer class="wrap foot"><span>© {date.today().year} {NOME}</span><span>Símbolos desenhados em vetor pelo estúdio.</span></footer>
+<footer class="wrap foot"><span>© {date.today().year} {NOME}</span><span>Símbolos desenhados em vetor pelo estúdio. <a href="/privacidade/">Política de privacidade</a></span></footer>
 <script>(function(){{var b=document.getElementById('temaB');if(!b)return;var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
 function escuro(){{var t=r.getAttribute('data-theme');return t?t==='dark':m.matches}}
 function pinta(){{var d=escuro();b.classList.toggle('escuro',d);b.setAttribute('aria-label',d?'Mudar para o tema claro':'Mudar para o tema escuro');b.title=d?'Tema claro':'Tema escuro'}}
@@ -107,6 +107,7 @@ b.addEventListener('click',function(){{var n=escuro()?'light':'dark';r.setAttrib
 m.addEventListener&&m.addEventListener('change',pinta);pinta()}})();</script>
 <script src="/visitas.js" defer></script>
 <script src="/anuncios.js" defer></script>
+<script src="/contato.js" defer></script>
 </body>
 </html>
 """
@@ -272,7 +273,7 @@ def gerar(root, src):
     posts = json.loads((root / 'blog' / 'posts.json').read_text(encoding='utf-8'))
     hoje = date.today().isoformat()
     urls = [(SITE, hoje, '1.0')] + ([(SITE + 'projetos/', hoje, '0.9')] + [(f'{SITE}projetos/{p["slug"]}/', hoje, '0.8') for p in ps] if PROJETOS else []) + \
-           [(SITE + 'comecar/', hoje, '0.7'), (SITE + 'blog/', max((x['data'] for x in posts), default=hoje), '0.6')] + \
+           [(SITE + 'comecar/', hoje, '0.7'), (SITE + 'blog/', max((x['data'] for x in posts), default=hoje), '0.6'), (SITE + 'privacidade/', '2026-12-18', '0.2')] + \
            [(f'{SITE}blog/{x["slug"]}/', x['data'], '0.5') for x in sorted(posts, key=lambda x: x['data'], reverse=True)]
     (root / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url><loc>{e(u)}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n' for u, d, pr in urls) + '</urlset>\n', encoding='utf-8')

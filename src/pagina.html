@@ -572,7 +572,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <a href="#sobre">Sobre</a>
       <a href="#perguntas">Perguntas</a>
       <a href="blog/">Blog</a>
-      <a class="btn" href="comecar/">Começar um projeto</a>
+      <a class="btn" href="comecar/" data-whats>Começar um projeto</a>
     </nav>
     <button class="tema" type="button" id="temaB" aria-label="Mudar para o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor"/></svg></button>
     <button class="ib menu-b" type="button" id="menuB" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -592,7 +592,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <a href="blog/">Blog</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="btn" href="comecar/">Começar um projeto <span aria-hidden="true">→</span></a>
+    <a class="btn" href="comecar/" data-whats>Começar um projeto <span aria-hidden="true">→</span></a>
     <p class="lbl">Atendimento online para todo o Brasil</p>
   </div>
 </div>
@@ -634,7 +634,7 @@ input[type=range]{width:100%;accent-color:var(--ink)}
       <h1 id="h1">Marcas à altura do que a sua empresa entrega.</h1>
       <p class="lede">Sou <b>Caio Pires</b>, designer de marcas há 10 anos. Desenho identidades visuais simples e geométricas para pequenas e médias empresas<span class="longo"> que cresceram mais que a própria marca. Você acompanha cada etapa, do primeiro esboço ao manual</span>.</p>
       <div class="hero-cta">
-        <a class="btn" href="comecar/">Começar um projeto <span aria-hidden="true">→</span></a>
+        <a class="btn" href="comecar/" data-whats>Conversar no WhatsApp <span aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#simbolos">Ver símbolos <span aria-hidden="true">↓</span></a>
       </div>
     </div>
@@ -842,7 +842,7 @@ window.cpInstagram = window.cpInstagram || fetch('https://ggbpjskoclyaecdpidvh.s
             <div><dt class="lbl">Pagamento</dt><dd>Em duas parcelas</dd></div>
             <div><dt class="lbl">Ajustes</dt><dd>1 rodada na marca escolhida</dd></div>
           </dl>
-          <a class="btn" href="comecar/">Pedir uma proposta <span aria-hidden="true">→</span></a>
+          <a class="btn" href="comecar/" data-whats data-whats-precisa="identidade">Pedir uma proposta <span aria-hidden="true">→</span></a>
         </div>
         <ul>
           <li>Símbolo e versões da assinatura: horizontal, vertical e símbolo isolado</li>
@@ -1044,12 +1044,12 @@ window.cpInstagram = window.cpInstagram || fetch('https://ggbpjskoclyaecdpidvh.s
       <p class="cl">Conte um pouco sobre a sua empresa e sobre o momento da marca. A partir daí, eu explico como o processo funciona para o seu caso.</p>
       <div class="mail">
         <code>+55 21 96864-2896</code>
-        <a class="btn" href="comecar/">Começar um projeto <span aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="https://wa.me/5521968642896?text=Ol%C3%A1%2C%20Caio!%20Vi%20o%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20a%20marca%20da%20minha%20empresa." target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="comecar/" data-whats>Conversar no WhatsApp <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="comecar/">Preencher o pré-briefing</a>
       </div>
       <ol class="start" aria-label="Como começar">
-        <li><span class="k">01</span>Você responde o pré-briefing, em uns 5 minutos.</li>
-        <li><span class="k">02</span>Eu leio com calma e, se precisar, marcamos uma conversa.</li>
+        <li><span class="k">01</span>Você me chama no WhatsApp com 3 toques. Se preferir escrever com calma, há o pré-briefing.</li>
+        <li><span class="k">02</span>Conversamos sobre a sua empresa e, se precisar, marcamos uma chamada.</li>
         <li><span class="k">03</span>Você recebe a proposta, válida por 7 dias.</li>
         <li><span class="k">04</span>Com o contrato assinado eletronicamente, o projeto começa.</li>
       </ol>
@@ -1062,7 +1062,7 @@ window.cpInstagram = window.cpInstagram || fetch('https://ggbpjskoclyaecdpidvh.s
   </section>
   <footer class="wrap foot">
     <span>© 2026 Estúdio Caio Pires</span>
-    <span>Símbolos desenhados em vetor pelo estúdio.</span>
+    <span>Símbolos desenhados em vetor pelo estúdio. <a href="/privacidade/">Política de privacidade</a></span>
   </footer>
 </main>
 
@@ -1434,7 +1434,7 @@ function renderSP(i){
       <div class="cta-g">
         <div><span class="lbl">Próximo passo</span><h2 id="hC">A sua marca pode nascer de uma forma assim.</h2></div>
         <div class="row">
-          <a class="btn" href="comecar/?simbolo=${sno(i)}">Quero uma marca assim <span aria-hidden="true">→</span></a>
+          <a class="btn" href="comecar/?simbolo=${sno(i)}" data-whats data-whats-simbolo="${sno(i)}">Quero uma marca assim <span aria-hidden="true">→</span></a>
           <button class="btn ghost" type="button" data-close>Ver todos os símbolos</button>
         </div>
       </div>
@@ -1621,7 +1621,7 @@ function caseHTML(p){
 
   <section class="cs"><div class="wrap deliv" style="--acc:${/^#f{6}$/i.test(p.th.a) ? 'var(--ink)' : p.th.a}">
     <div><div class="cs-h" style="grid-template-columns:1fr;margin-bottom:18px"><span class="lbl">${cli ? 'Entregas' : 'Escopo'}</span><h3>${cli ? 'O que foi entregue' : 'O que foi feito'}</h3></div><ul>${p.deliv.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div>
-    <div class="ccta"><span class="lbl">Próximo passo</span><p class="big">Quer uma marca assim para a sua empresa?</p><p class="sm">Conte um pouco sobre o seu negócio. Eu explico como o método funciona para o seu caso.</p><a class="btn" href="comecar/">Começar um projeto <span aria-hidden="true">↗</span></a></div>
+    <div class="ccta"><span class="lbl">Próximo passo</span><p class="big">Quer uma marca assim para a sua empresa?</p><p class="sm">Conte um pouco sobre o seu negócio. Eu explico como o método funciona para o seu caso.</p><a class="btn" href="comecar/" data-whats>Começar um projeto <span aria-hidden="true">→</span></a></div>
   </div></section>
 
   <button class="next" type="button" id="nextP" style="--b:${nx.th.b};--f:${nx.th.f}"><div class="wrap"><div><span class="lbl">Próximo projeto</span><b>${esc(nx.name)}</b></div><span class="ar" aria-hidden="true">→</span></div></button>`;
@@ -1725,4 +1725,5 @@ m.addEventListener&&m.addEventListener('change',pinta);pinta()})();</script>
 <script src="/simbolo-motion.js" defer></script>
 <script src="/visitas.js" defer></script>
 <script src="/anuncios.js" defer></script>
+<script src="/contato.js" defer></script>
 </body></html>

@@ -83,6 +83,7 @@
     if (p === '/' && /^#(s\d{1,3}|[a-z][a-z0-9-]{1,40})$/.test(h)) return '/' + h;
     return p;
   }
+  window.cpAnotar = anotar; // usado pelo contato.js para anotar /whatsapp/abriu/ e /whatsapp/enviou/
   anotar(paginaAtual());
   window.addEventListener('hashchange', function () { anotar(paginaAtual()); });
 })();

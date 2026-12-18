@@ -3,7 +3,9 @@
 // Mede duas conversões:
 //   Pré-briefing enviado  (principal): disparada por comecar/index.html quando o bot confirma o envio,
 //                                       com window.cpConversao('prebriefing').
-//   Clique no WhatsApp    (secundária): qualquer clique num link wa.me do site.
+//   WhatsApp pelo site    (principal): a pessoa respondeu as 3 perguntas da janela do contato.js e
+//                                       seguiu para o WhatsApp, com window.cpConversao('whatsapp_site').
+//   Clique no WhatsApp    (secundária): qualquer outro clique num link wa.me do site.
 //
 // Consentimento (LGPD): a tag começa com os cookies de anúncio NEGADOS (modo de consentimento do
 // Google). Um aviso no rodapé pergunta uma vez; a escolha fica em localStorage ('cp_cookies' =
@@ -14,7 +16,8 @@
   var TAG = 'AW-451239028';
   var ROTULOS = {
     prebriefing: 'AW-451239028/J3pACImksc8dEPS4ldcB',
-    whatsapp: 'AW-451239028/PBNfCMH8yrQaEPS4ldcB'
+    whatsapp: 'AW-451239028/PBNfCMH8yrQaEPS4ldcB',
+    whatsapp_site: 'AW-451239028/kQfiCIrUs88dEPS4ldcB'
   };
   var CHAVE = 'cp_cookies';
 
@@ -42,13 +45,13 @@
   var enviadas = {};
   window.cpConversao = function (nome) {
     if (!ROTULOS[nome]) return;
-    if (nome === 'prebriefing' && enviadas[nome]) return; // uma por visita
+    if (nome !== 'whatsapp' && enviadas[nome]) return; // uma por visita
     enviadas[nome] = true;
     window.gtag('event', 'conversion', { send_to: ROTULOS[nome], value: 1.0, currency: 'BRL' });
   };
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
-    if (a) window.cpConversao('whatsapp');
+    if (a && !a.hasAttribute('data-cp-qualificado')) window.cpConversao('whatsapp');
   }, true);
 
   // Aviso de cookies
@@ -61,6 +64,7 @@
       'background:#111111;color:#FAFAF8;font:400 14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
       'box-shadow:0 10px 30px rgba(0,0,0,.18)}' +
       '.cp-ck p{margin:0;flex:1 1 260px}' +
+      '.cp-ck a{color:#FAFAF8;text-underline-offset:3px}' +
       '.cp-ck div{display:flex;gap:8px}' +
       '.cp-ck button{font-weight:600;font-size:14px;line-height:1;font-family:inherit;padding:11px 16px;border-radius:999px;cursor:pointer;border:1.5px solid #FAFAF8}' +
       '.cp-ck .sim{background:#FAFAF8;color:#111111}' +
@@ -71,7 +75,7 @@
     box.className = 'cp-ck';
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Aviso de cookies');
-    box.innerHTML = '<p>Usamos cookies do Google para medir os resultados dos nossos anúncios. Você pode aceitar ou recusar.</p>' +
+    box.innerHTML = '<p>Usamos cookies do Google para medir os resultados dos nossos anúncios. Você pode aceitar ou recusar. <a href="/privacidade/">Saiba mais</a></p>' +
       '<div><button type="button" class="nao">Recusar</button><button type="button" class="sim">Aceitar</button></div>';
     box.querySelector('.sim').addEventListener('click', function () { gravar('sim'); window.gtag('consent', 'update', LIBERADO); box.remove(); });
     box.querySelector('.nao').addEventListener('click', function () { gravar('nao'); box.remove(); });

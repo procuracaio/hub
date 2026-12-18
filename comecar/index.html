@@ -47,6 +47,8 @@ h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.03em;margin:0;
 .intro{position:sticky;top:32px}
 .intro h1{font-size:clamp(40px,5vw,70px);line-height:.98;margin-top:16px;letter-spacing:-.04em}
 .intro p{color:var(--mute);font-size:18px;max-width:28em;margin:24px 0 0}
+.intro .alt-wa{font-size:16px;margin-top:14px}
+.intro .alt-wa a{color:var(--ink);text-underline-offset:3px}
 .how{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
 .how li{display:grid;grid-template-columns:36px 1fr;gap:4px 10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
 .how i{font:500 12px/1.7 var(--mono);font-style:normal;color:var(--mute)}
@@ -113,6 +115,7 @@ input:focus,textarea:focus{outline:none;border-bottom-color:var(--ink)}
     <span class="lbl">Começar um projeto</span>
     <h1 id="h1">Me conte sobre o seu negócio.</h1>
     <p>São poucas perguntas, uns 5 minutos. Com elas eu entendo o seu momento e preparo uma proposta feita para você, sem número no chute.</p>
+    <p class="alt-wa">Prefere ir direto ao ponto? <a href="/comecar/" data-whats>Converse comigo no WhatsApp</a>.</p>
     <ol class="how">
       <li><i>01</i><span>Você responde este pré-briefing.</span></li>
       <li><i>02</i><span>Eu leio com calma e te chamo pelo WhatsApp com a proposta.</span></li>
@@ -231,7 +234,7 @@ input:focus,textarea:focus{outline:none;border-bottom-color:var(--ink)}
             <label class="choice"><input type="radio" name="origem" value="Outro"><span>Outro</span></label>
           </div></fieldset>
         <div class="f" data-f="origemOutro" data-if="outro" hidden><label for="origemOutro">Onde?</label><input type="text" id="origemOutro" name="origemOutro" maxlength="120"></div>
-        <div class="f" data-f="consentimento"><label class="check"><input type="checkbox" id="consentimento" name="consentimento"><span>Concordo que o Estúdio Caio Pires use estes dados só para preparar a proposta e falar comigo sobre ela.</span></label><span class="err">Para enviar, é preciso concordar.</span></div>
+        <div class="f" data-f="consentimento"><label class="check"><input type="checkbox" id="consentimento" name="consentimento"><span>Concordo que o Estúdio Caio Pires use estes dados só para preparar a proposta e falar comigo sobre ela (<a href="/privacidade/" target="_blank" rel="noopener">política de privacidade</a>).</span></label><span class="err">Para enviar, é preciso concordar.</span></div>
         <div class="trap" aria-hidden="true"><label for="site_url">Não preencha</label><input type="text" id="site_url" name="site_url" tabindex="-1" autocomplete="off"></div>
         <p class="alert" id="alert" hidden></p>
       </div>
@@ -253,7 +256,7 @@ input:focus,textarea:focus{outline:none;border-bottom-color:var(--ink)}
   </section>
 </main>
 
-<footer class="wrap foot"><span>© 2026 Estúdio Caio Pires</span><span>Seus dados são usados só para preparar a proposta.</span></footer>
+<footer class="wrap foot"><span>© 2026 Estúdio Caio Pires</span><span>Seus dados são usados só para preparar a proposta. <a href="/privacidade/">Política de privacidade</a></span></footer>
 
 <script>
 /* Endereço do bot do estúdio, que guarda as respostas e avisa o Caio. */
@@ -364,5 +367,6 @@ b.addEventListener('click',function(){var n=escuro()?'light':'dark';r.setAttribu
 m.addEventListener&&m.addEventListener('change',pinta);pinta()})();</script>
 <script src="/visitas.js" defer></script>
 <script src="/anuncios.js" defer></script>
+<script src="/contato.js" defer></script>
 </body>
 </html>

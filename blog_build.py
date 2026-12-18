@@ -154,7 +154,7 @@ def pagina(titulo, desc, raiz, corpo, canonical, ativo=True):
   <nav class="nav" aria-label="Seções">
     <a class="hide-s" href="{raiz}#simbolos">Símbolos</a>
     <a href="{raiz}blog/"{' aria-current="page"' if ativo else ''}>Blog</a>
-    <a class="btn" href="{raiz}comecar/"><span>Começar<span class="lng"> um projeto</span></span></a>
+    <a class="btn" href="{raiz}comecar/" data-whats><span>Começar<span class="lng"> um projeto</span></span></a>
     <button class="tema" type="button" id="temaB" aria-label="Mudar para o tema escuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z" fill="currentColor"/></svg></button>
   </nav>
 </div></header>
@@ -162,9 +162,9 @@ def pagina(titulo, desc, raiz, corpo, canonical, ativo=True):
 <section class="cta"><div class="wrap">
   <span class="lbl">Estúdio Caio Pires</span>
   <h2>Tem um negócio que precisa de marca?</h2>
-  <a class="btn" href="{raiz}comecar/">Começar um projeto <span aria-hidden="true">→</span></a>
+  <a class="btn" href="{raiz}comecar/" data-whats>Começar um projeto <span aria-hidden="true">→</span></a>
 </div></section>
-<footer class="wrap foot"><span>© {date.today().year} Estúdio Caio Pires</span><span>Resumos escritos pelo estúdio. Imagens e matérias completas pertencem às fontes citadas.</span></footer>
+<footer class="wrap foot"><span>© {date.today().year} Estúdio Caio Pires</span><span>Resumos escritos pelo estúdio. Imagens e matérias completas pertencem às fontes citadas. <a href="{raiz}privacidade/">Política de privacidade</a></span></footer>
 <script>(function(){{var b=document.getElementById('temaB');if(!b)return;var r=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');
 function escuro(){{var t=r.getAttribute('data-theme');return t?t==='dark':m.matches}}
 function pinta(){{var d=escuro();b.classList.toggle('escuro',d);b.setAttribute('aria-label',d?'Mudar para o tema claro':'Mudar para o tema escuro');b.title=d?'Tema claro':'Tema escuro'}}
@@ -172,6 +172,7 @@ b.addEventListener('click',function(){{var n=escuro()?'light':'dark';r.setAttrib
 m.addEventListener&&m.addEventListener('change',pinta);pinta()}})();</script>
 <script src="/visitas.js" defer></script>
 <script src="/anuncios.js" defer></script>
+<script src="/contato.js" defer></script>
 </body>
 </html>
 """
